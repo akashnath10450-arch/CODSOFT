@@ -1,0 +1,252 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      padding: 15px 40px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .hero {
+      background: maroon;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: #f1c40f;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #d4ac0d;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .section {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .section h3 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+    
+    .about-me-pic {
+      display: block;
+      margin: 20px auto 0 auto;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2c3e50;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+      color: #333;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      background: #e74c3c;
+      color: #fff;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #c0392b;
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portfolio</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#" id="aboutLink">About Me</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to My Portfolio</h2>
+    <p>I create modern, responsive, and unique websites tailored to your vision.</p>
+    <button class="btn" id="hireMeBtn">Hire Me</button>
+  </section>
+
+  <div class="container">
+    <div class="section">
+      <h3>My Services</h3>
+      <ul>
+        <li>Web Design</li>
+        <li>Responsive Development</li>
+        <li>Landing Page Creation</li>
+        <li>Portfolio Website</li>
+        <li>Website Redesign</li>
+      </ul>
+    </div>
+    <div class="section" id="about">
+      <h3>About Me</h3>
+      <p>
+        Hello! I'm <b>Akash Nath</b>, a passionate web developer who loves turning creative 
+        ideas into modern, responsive, and functional websites. My goal is to craft 
+        websites that are not only user-friendly but also visually stunning.
+      </p>
+      
+      <img src="akashImage.jpg" alt="A photo of Akash Nath" class="about-me-pic">
+      </div>
+  </div>
+
+  <footer id="contact">
+    <p>&copy; 2025 Akash Nath | All Rights Reserved</p>
+  </footer>
+
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <img src="akashImage.jpg" alt="Akash Nath"
+    class="profile-pic">
+      <h3>Developer Details</h3>
+      <p><b>Name:</b> Akash Nath</p>
+      <p><b>Contact:</b> <a href="tel:+919876543210">+91 9876543210</a></p>
+      <p><b>Email:</b> <a href="mailto:contactakash@gmail.com">contactakash@gmail.com</a></p>
+      <button class="close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("infoModal");
+    const btn = document.getElementById("hireMeBtn"); // Changed to match the button's new ID
+    const closeBtn = document.getElementById("closeModal");
+    const aboutLink = document.getElementById("aboutLink");
+
+    const openModal = function(event) {
+      event.preventDefault();
+      modal.style.display = "flex";
+    }
+
+    // Check if the button exists before assigning an onclick event
+    if (btn) {
+      btn.onclick = openModal;
+    }
+    aboutLink.onclick = openModal;
+
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
